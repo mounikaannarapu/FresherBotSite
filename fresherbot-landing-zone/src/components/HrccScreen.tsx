@@ -3,13 +3,11 @@ import { ArrowRight, Waves } from 'lucide-react';
 import { motion } from 'framer-motion';
 import logo from '/Images/tech.webp';
 
-// Testimonial data
 const testimonials = [
   {
     id: 1,
     category: "LARGE ENTERPRISE",
-    quote:
-      "By leveraging Jira and Confluence for automated reporting, we're saving over 800 hours and $500k per year in management consulting costs.",
+    quote: "By leveraging Jira and Confluence for automated reporting, we're saving over 800 hours and $500k per year in management consulting costs.",
     name: "Wais Mojaddidi",
     title: "Director of Agile Delivery, Global E-commerce, Royal Caribbean",
     image: logo,
@@ -18,8 +16,7 @@ const testimonials = [
   {
     id: 2,
     category: "AUTOMOTIVE EXCELLENCE",
-    quote:
-      "The implementation of our digital transformation strategy has resulted in a 45% increase in customer satisfaction scores across all dealerships.",
+    quote: "The implementation of our digital transformation strategy has resulted in a 45% increase in customer satisfaction scores across all dealerships.",
     name: "Elena Schmidt",
     title: "Head of Digital Innovation, Mercedes-Benz Global",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
@@ -28,8 +25,7 @@ const testimonials = [
   {
     id: 3,
     category: "GAMING & METAVERSE",
-    quote:
-      "Our partnership has enabled us to scale our virtual experiences platform, reaching over 50 million daily active users worldwide.",
+    quote: "Our partnership has enabled us to scale our virtual experiences platform, reaching over 50 million daily active users worldwide.",
     name: "David Chen",
     title: "VP of Platform Engineering, Roblox",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
@@ -37,22 +33,18 @@ const testimonials = [
   }
 ];
 
-// Company logos
 const Hrccs = [
   {
-    name: " Hrcc1",
-    logo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png"
+    name: "Hrcc1",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png"
   },
   {
     name: "Hrcc2",
-    logo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_player_icon_black.svg/1200px-Roblox_player_icon_black.svg.png"
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_player_icon_black.svg/1200px-Roblox_player_icon_black.svg.png"
   },
   {
     name: "Hrcc3",
-    logo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Royal_Caribbean_International_Logo.svg/2560px-Royal_Caribbean_International_Logo.svg.png"
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Royal_Caribbean_International_Logo.svg/2560px-Royal_Caribbean_International_Logo.svg.png"
   },
   { name: "Hrcc4", logo: "" },
   { name: "Hrcc5", logo: "" },
@@ -63,15 +55,11 @@ const Hrccs = [
 function HrccScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const goToSlide = (index) => {
-    setCurrentIndex(index);
-  };
+  const goToSlide = (index: number) => setCurrentIndex(index);
 
-  const selectCompanyTestimonial = (companyName) => {
+  const selectCompanyTestimonial = (companyName: string) => {
     const index = testimonials.findIndex((t) => t.company === companyName);
-    if (index !== -1) {
-      goToSlide(index);
-    }
+    if (index !== -1) goToSlide(index);
   };
 
   return (
@@ -79,7 +67,7 @@ function HrccScreen() {
       {/* Section Heading */}
       <div className="text-center mb-16 mt-16">
         <motion.span
-          className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-[#8F76FF]/10 to-[#8F76FF]/20 text-[#8F76FF] mb-4"
+          className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300 mb-4"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -89,17 +77,19 @@ function HrccScreen() {
         </motion.span>
 
         <motion.h2
-          className="text-4xl font-bold mb-4 text-black"
+          className="text-4xl font-bold mb-4 text-black dark:text-white"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <span className="heading-gradient">What People Say</span>
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-violet-600">
+            What People Say
+          </span>
         </motion.h2>
 
         <motion.p
-          className="text-gray/80 max-w-2xl mx-auto"
+          className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -109,55 +99,54 @@ function HrccScreen() {
         </motion.p>
       </div>
 
-      {/* Top White Skewed Overlay */}
+      {/* Skewed Overlay */}
       <div className="relative">
+        <div className="absolute top-0 left-0 w-full h-24 bg-white dark:bg-gray-900 transform -skew-y-6 origin-top z-10" />
 
-        <div className="absolute top-0 left-0 w-full h-24 bg-white transform -skew-y-6 origin-top z-10" />
-
-        {/* Testimonial Block */}
-        <div className="bg-gradient-to-b from-[#2e1d25] via-[#3d2c33] to-[#5f1b30] text-white relative overflow-hidden z-0 pt-32">
+        {/* Testimonial Section */}
+        <div className="bg-gradient-to-b from-[#2e1f5f] via-[#3b2673] to-[#4b298d] text-white dark:from-[#1a132f] dark:via-[#221945] dark:to-[#2c1e5d] relative overflow-hidden z-0 pt-32">
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
               {/* Image Section */}
               <div className="relative w-full lg:w-1/2">
                 <div className="relative">
-                  <div className="absolute inset-0 bg-[#8F76FF] rounded-full transform -translate-y-4"></div>
-                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-[#f075ba] transform translate-x-1/4 translate-y-1/4 z-0"></div>
+                  <div className="absolute inset-0 bg-purple-400 dark:bg-purple-700 rounded-full transform -translate-y-4 blur-md" />
+                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-purple-200 dark:bg-purple-800 transform translate-x-1/4 translate-y-1/4 z-0 blur-sm" />
 
                   <img
                     src={testimonials[currentIndex].image}
                     alt="Executive Portrait"
-                    className="relative z-10 w-full h-[400px] object-cover rounded-t-full transition-opacity duration-500"
+                    className="relative z-10 w-full h-[400px] object-cover rounded-t-full transition-opacity duration-500 shadow-2xl"
                   />
 
                   <div className="absolute bottom-0 right-0 transform translate-x-1/4 translate-y-1/2 z-20 text-white">
-                    <Waves size={64} className="transform rotate-12" />
+                    <Waves size={64} className="rotate-12 text-purple-300 dark:text-purple-500" />
                   </div>
                 </div>
               </div>
 
-              {/* Testimonial Content */}
+              {/* Text Section */}
               <div className="w-full lg:w-1/2 space-y-10">
-                <div className="uppercase text-sm font-semibold text-[#f8a4cc]">
+                <div className="uppercase text-sm font-semibold text-purple-300 tracking-wider">
                   {testimonials[currentIndex].category}
                 </div>
 
-                <blockquote className="text-2xl lg:text-xl pt-10 font-medium leading-snug text-[#f8a4cc]">
+                <blockquote className="text-2xl lg:text-xl pt-10 font-medium leading-snug text-purple-100 dark:text-purple-200">
                   "{testimonials[currentIndex].quote}"
                 </blockquote>
 
                 <div className="space-y-2">
-                  <div className="text-xl font-bold text-white">
+                  <div className="text-xl font-bold text-white dark:text-white">
                     {testimonials[currentIndex].name}
                   </div>
-                  <div className="text-white/70">
+                  <div className="text-purple-200 dark:text-purple-400">
                     {testimonials[currentIndex].title}
                   </div>
                 </div>
 
                 <a
                   href="#"
-                  className="inline-flex items-center space-x-2 text-[#8F76FF] hover:text-white transition-colors"
+                  className="inline-flex items-center space-x-2 text-purple-200 dark:text-purple-300 hover:text-white transition-colors font-medium"
                 >
                   <span>Read the full case study</span>
                   <ArrowRight size={20} />
@@ -166,7 +155,7 @@ function HrccScreen() {
             </div>
 
             {/* Logos */}
-            <div className="mt-16 pt-8 border-t border-white/20">
+            <div className="mt-16 pt-8 border-t border-white/20 dark:border-white/30">
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 items-center">
                 {Hrccs.map((company, index) => (
                   <button
@@ -179,8 +168,9 @@ function HrccScreen() {
                     }`}
                   >
                     {company.name && (
-                    
-                      <div className="h-8 bg-pink-200 text-[#8F76FF] rounded w-full">{company.name}</div>
+                      <div className="h-8 bg-purple-100 dark:bg-purple-800 text-purple-700 dark:text-purple-300 rounded font-semibold text-sm flex items-center justify-center w-full">
+                        {company.name}
+                      </div>
                     )}
                   </button>
                 ))}
@@ -195,8 +185,8 @@ function HrccScreen() {
                   onClick={() => goToSlide(index)}
                   className={`w-3 h-3 rounded-full transition-colors ${
                     index === currentIndex
-                      ? 'bg-[#8F76FF]'
-                      : 'bg-white/30 hover:bg-white/50'
+                      ? 'bg-purple-400'
+                      : 'bg-white/30 dark:bg-white/20 hover:bg-white/50'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />

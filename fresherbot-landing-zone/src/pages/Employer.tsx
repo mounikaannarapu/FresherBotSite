@@ -1,4 +1,3 @@
-
 import React from "react";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -8,7 +7,12 @@ import { Briefcase, Code, Building, ChartBar, ArrowRight, CheckCircle } from "lu
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 
-const Employer = () => {
+interface EmployerProps {
+  theme: "light" | "dark";
+  setTheme: (theme: "light" | "dark") => void;
+}
+
+const Employer: React.FC<EmployerProps> = ({ theme, setTheme }) => {
   const employerOptions = [
     {
       title: "Hiring Assessments",
@@ -53,10 +57,10 @@ const Employer = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors">
+      <Navbar theme={theme} setTheme={setTheme} />
       <main className="flex-grow pt-16">
-        <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <section className="py-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black">
           <div className="section-container">
             <div className="text-center mb-12 max-w-3xl mx-auto">
               <motion.span 
@@ -82,7 +86,7 @@ const Employer = () => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <p className="text-lg text-gray-600 mb-6">
+                <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
                   FresherBot helps companies streamline their recruitment process and find the best talent.
                   Our solutions are designed to make hiring efficient, cost-effective, and result-oriented.
                 </p>
@@ -95,7 +99,7 @@ const Employer = () => {
           </div>
         </section>
         
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white dark:bg-black">
           <div className="section-container">
             <motion.div 
               className="grid grid-cols-1 md:grid-cols-3 gap-8"
@@ -112,13 +116,13 @@ const Employer = () => {
                 >
                   <Card className="h-full bg-transparent border-0 shadow-none">
                     <CardHeader className="pb-2">
-                      <div className="bg-white inline-flex p-4 rounded-xl shadow-sm mb-4">
+                      <div className="bg-white dark:bg-black inline-flex p-4 rounded-xl shadow-sm mb-4">
                         {option.icon}
                       </div>
                       <h3 className="text-2xl font-semibold">{option.title}</h3>
                     </CardHeader>
                     <CardContent className="flex-grow">
-                      <p className="text-gray-600">{option.description}</p>
+                      <p className="text-gray-600 dark:text-gray-300">{option.description}</p>
                     </CardContent>
                     <CardFooter>
                       <Button className="w-full btn-primary group" asChild>

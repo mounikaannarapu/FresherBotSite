@@ -2,24 +2,26 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { useEffect } from "react";
 import TrustedBy from "@/components/TrustedBy";
-import Competitors from "@/components/Competitors";
-import HowWeDoIt from "@/components/HowWeDoIt";
-import { Testimonials } from "@/components/Testimonials";
-import CTASection from "@/components/CTASection";
-import BottomNav from "@/components/BottomNav";
-import { motion } from "framer-motion";
+import ScrollSlider from "@/components/Slider";
 import Howtodo from "@/components/Howtodo";
 import HrccScreen from "@/components/HrccScreen";
 import Navbar from "@/components/Navbar";
-import ScrollSlider from "@/components/Slider";
+import BottomNav from "@/components/BottomNav";
+import { Testimonials } from "@/components/Testimonials";
+import { motion } from "framer-motion";
 
-const Index = () => {
+type Props = {
+  theme: string;
+  setTheme: (theme: string) => void;
+};
+
+const Index = ({ theme, setTheme }: Props) => {
   useEffect(() => {
     document.title = "FresherBot - Launch Your Career Journey";
     document.body.style.padding = "0";
     document.body.style.margin = "0";
     document.documentElement.style.scrollBehavior = "smooth";
-    document.body.style.backgroundColor = "#121339";
+    document.body.style.backgroundColor = theme === "dark" ? "#121339" : "#ffffff";
 
     return () => {
       document.documentElement.style.scrollBehavior = "";
@@ -27,9 +29,8 @@ const Index = () => {
       document.body.style.margin = "";
       document.body.style.backgroundColor = "";
     };
-  }, []);
+  }, [theme]);
 
-  // Animation variants for other sections
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
     visible: {
@@ -43,86 +44,33 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
-      <Navbar />
-
-      {/* Full screen Hero Section */}
+    <div className="min-h-screen flex flex-col w-full overflow-x-hidden bg-white dark:bg-[#121339] transition-colors duration-300">
+      <Navbar theme={theme} setTheme={setTheme} />
       <Hero />
 
-     
-
-      {/* The rest of the page with beige background */}
-      <div className="bg-beige-50">
-        {/* Trusted By Companies and Colleges */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
+      <div className="bg-beige-50 dark:bg-[#1F1B3A] transition-colors duration-300">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeInUp}>
           <TrustedBy />
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
-        <ScrollSlider />
-</motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeInUp}>
+          <ScrollSlider />
+        </motion.div>
 
-        {/* How We Do It (HrccScreen and Howtodo) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
-        <HrccScreen /></motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeInUp}>
+          <HrccScreen />
+        </motion.div>
+
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeInUp}>
           <Howtodo />
         </motion.div>
 
-        {/* Testimonials */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeInUp}>
           <Testimonials />
         </motion.div>
-
-        {/* Competitors Section */}
-        {/* <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
-          <Competitors />
-        </motion.div> */}
-
-        {/* CTA Section */}
-        {/* <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeInUp}
-        >
-          <CTASection />
-        </motion.div> */}
       </div>
 
       <Footer />
-
-      {/* Persistent Bottom Navigation */}
       <BottomNav />
     </div>
   );

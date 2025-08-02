@@ -1,115 +1,112 @@
-
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 const FeatureSlides = () => {
   const slidesRef = useRef<HTMLDivElement>(null);
-  
-  // Feature slides data
+
   const slides = [
     {
       id: 1,
       title: "Personalized Career Roadmaps",
-      description: "Custom learning paths tailored to your skills, goals and industry preferences that evolve with your progress.",
-      color: "#8F76FF", // Purple color
-      backgroundImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80",
-      stats: [
-        { value: "93%", label: "of users achieve their career goals faster with personalized roadmaps" }
-      ]
+      description:
+        "Custom learning paths tailored to your skills, goals and industry preferences that evolve with your progress.",
+      statValue: "93%",
+      statLabel:
+        "of users achieve their career goals faster with personalized roadmaps",
+      color: "text-purple-500",
+      ring: "ring-purple-500/50",
     },
     {
       id: 2,
       title: "AI-Powered Skill Assessment",
-      description: "Our advanced AI analyzes your skills and provides targeted recommendations to close performance gaps.",
-      color: "#FF6EB5", // Pink color
-      backgroundImage: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80",
-      stats: [
-        { value: "85%", label: "increase in interview success rates with our assessment preparation" }
-      ]
+      description:
+        "Our advanced AI analyzes your skills and provides targeted recommendations to close performance gaps.",
+      statValue: "85%",
+      statLabel:
+        "increase in interview success rates with our assessment preparation",
+      color: "text-pink-500",
+      ring: "ring-pink-500/50",
     },
     {
       id: 3,
       title: "Real-time Industry Insights",
-      description: "Stay ahead with trending skills and opportunities specific to your target industries and roles.",
-      color: "#FF9D76", // Orange color
-      backgroundImage: "https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&q=80",
-      stats: [
-        { value: "12K+", label: "jobs analyzed monthly to provide the most current market insights" }
-      ]
+      description:
+        "Stay ahead with trending skills and opportunities specific to your target industries and roles.",
+      statValue: "12K+",
+      statLabel:
+        "jobs analyzed monthly to provide the most current market insights",
+      color: "text-orange-500",
+      ring: "ring-orange-500/50",
     },
     {
       id: 4,
       title: "Practical Projects & Challenges",
-      description: "Build your portfolio with industry-relevant projects designed by top professionals.",
-      color: "#A587FF", // Light purple color
-      backgroundImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80",
-      stats: [
-        { value: "74%", label: "of employers say our project portfolios stand out from typical candidates" }
-      ]
+      description:
+        "Build your portfolio with industry-relevant projects designed by top professionals.",
+      statValue: "74%",
+      statLabel:
+        "of employers say our project portfolios stand out from typical candidates",
+      color: "text-indigo-500",
+      ring: "ring-indigo-500/50",
     },
     {
       id: 5,
       title: "Direct Employer Connections",
-      description: "Get matched with companies looking for your exact skill profile and career aspirations.",
-      color: "#75D1EC", // Blue color
-      backgroundImage: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80",
-      stats: [
-        { value: "9.5K+", label: "successful placements made through our direct connection platform" }
-      ]
-    }
+      description:
+        "Get matched with companies looking for your exact skill profile and career aspirations.",
+      statValue: "9.5K+",
+      statLabel:
+        "successful placements made through our direct connection platform",
+      color: "text-sky-500",
+      ring: "ring-sky-500/50",
+    },
   ];
 
   useEffect(() => {
-    // Initialize scroll snap behavior
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Add active class to slides that are in view
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          } else {
-            entry.target.classList.remove("active");
-          }
+          entry.isIntersecting
+            ? entry.target.classList.add("active")
+            : entry.target.classList.remove("active");
         });
       },
-      { threshold: 0.7 } // Trigger when 70% of the slide is visible
+      { threshold: 0.7 }
     );
 
-    // Observe all slides
-    if (slidesRef.current) {
-      const slides = slidesRef.current.querySelectorAll(".feature-slide");
-      slides.forEach((slide) => observer.observe(slide));
-    }
+    const currentSlides =
+      slidesRef.current?.querySelectorAll(".feature-slide") ?? [];
+    currentSlides.forEach((slide) => observer.observe(slide));
 
-    return () => {
-      if (slidesRef.current) {
-        const slides = slidesRef.current.querySelectorAll(".feature-slide");
-        slides.forEach((slide) => observer.unobserve(slide));
-      }
-    };
+    return () => currentSlides.forEach((slide) => observer.unobserve(slide));
   }, []);
 
   return (
-    <div className="relative w-full" ref={slidesRef}>
+    <div
+      className="relative w-full h-full snap-y snap-mandatory overflow-y-auto"
+      ref={slidesRef}
+    >
       {/* Intro Section */}
-      <div className="h-screen w-full flex items-center justify-center snap-start snap-always bg-burgundy-900 text-white p-4">
+      <div className="h-screen w-full flex items-center justify-center snap-start bg-background text-foreground p-4">
         <div className="max-w-4xl text-center">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
-            Discover FresherBot's <span className="text-[#8F76FF]">Game-Changing Features</span>
+            Discover FresherBot's{" "}
+            <span className="text-primary">Game-Changing Features</span>
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-white/80 mb-12"
+            className="text-xl text-muted-foreground mb-12"
           >
-            Scroll down to explore how our innovative tools transform your career journey
+            Scroll down to explore how our innovative tools transform your
+            career journey
           </motion.p>
           <motion.div
             initial={{ opacity: 0 }}
@@ -117,64 +114,68 @@ const FeatureSlides = () => {
             transition={{ duration: 1, delay: 0.4 }}
             className="animate-bounce"
           >
-            <ChevronDown className="w-10 h-10 mx-auto text-[#8F76FF]" />
+            <ChevronDown className="w-10 h-10 mx-auto text-primary" />
           </motion.div>
         </div>
       </div>
 
-      {/* Feature Slides */}
+      {/* Slides */}
       {slides.map((slide) => (
-        <div 
+        <div
           key={slide.id}
-          className="feature-slide h-screen w-full flex items-center snap-start snap-always"
+          className="feature-slide h-screen w-full flex items-center snap-start bg-cover bg-center"
           style={{
-            background: `linear-gradient(rgba(18, 19, 57, 0.85), rgba(18, 19, 57, 0.85)), url(${slide.backgroundImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            backgroundImage: `url(https://via.placeholder.com/1500)`,
           }}
         >
-          <div className="container mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <motion.div 
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-white"
-              >
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6" style={{ color: slide.color }}>
-                  {slide.title}
-                </h3>
-                <p className="text-xl text-white/80 mb-8">
-                  {slide.description}
-                </p>
-                <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/20">
-                  {slide.stats.map((stat, index) => (
-                    <div key={index} className="flex gap-4 items-start">
-                      <span className="text-3xl font-bold" style={{ color: slide.color }}>{stat.value}</span>
-                      <p className="text-white/80">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="flex justify-center"
-              >
-                {/* Visual element - placeholder for feature illustration */}
-                <div 
-                  className="w-[350px] h-[350px] rounded-full flex items-center justify-center"
-                  style={{ background: `radial-gradient(circle, ${slide.color}50, ${slide.color}10)` }}
+          <div className="w-full h-full backdrop-blur-sm bg-card/80 transition-colors duration-300">
+            <div className="container mx-auto px-4 md:px-8 h-full flex items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                {/* Text Content */}
+                <motion.div
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8 }}
+                  className="text-foreground"
                 >
-                  <div className="w-[250px] h-[250px] rounded-full border-2 flex items-center justify-center" style={{ borderColor: slide.color }}>
-                    <div className="text-center">
-                      <span className="text-5xl font-bold" style={{ color: slide.color }}>0{slide.id}</span>
+                  <h3
+                    className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-6 ${slide.color}`}
+                  >
+                    {slide.title}
+                  </h3>
+                  <p className="text-lg text-muted-foreground mb-8">
+                    {slide.description}
+                  </p>
+                  <div className="bg-background p-6 rounded-xl border border-border shadow transition-colors duration-300">
+                    <div className="flex gap-4 items-start mb-2">
+                      <span className={`text-3xl font-bold ${slide.color}`}>
+                        {slide.statValue}
+                      </span>
+                      <p className="text-muted-foreground">
+                        {slide.statLabel}
+                      </p>
                     </div>
                   </div>
-                </div>
-              </motion.div>
+                </motion.div>
+
+                {/* Visual Circle */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                  className="flex justify-center"
+                >
+                  <div
+                    className={`w-[350px] h-[350px] rounded-full flex items-center justify-center ring-4 ${slide.ring}`}
+                  >
+                    <div className="w-[250px] h-[250px] rounded-full border-2 border-foreground flex items-center justify-center">
+                      <span className={`text-5xl font-bold ${slide.color}`}>
+                        0{slide.id}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>

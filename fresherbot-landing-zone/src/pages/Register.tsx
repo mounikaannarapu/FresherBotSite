@@ -1,118 +1,110 @@
-
 import React from "react";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import Navbar from "@/components/Navbar";
 import { Input } from "@/components/ui/input";
-import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import  Navbar  from "@/components/Navbar";
+import { Link } from "react-router-dom";
 
-const Register = () => {
+type RegisterProps = {
+  theme: string;
+  setTheme: React.Dispatch<React.SetStateAction<string>>;
+};
+
+const Register = ({ theme, setTheme }: RegisterProps) => {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-grow pt-16 flex items-center justify-center py-12">
-        <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-lg">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold">Create an Account</h1>
-            <p className="text-gray-600">Join FresherBot to build your career</p>
+    <div className="min-h-screen flex flex-col bg-white text-gray-800 dark:bg-gray-900 dark:text-white font-sans transition-colors duration-300">
+      <Navbar theme={theme} setTheme={setTheme} />
+      <main className="flex-grow pt-20 flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-lg p-10 bg-white dark:bg-gray-800 rounded-3xl shadow-lg border border-gray-300 dark:border-gray-700 transition-shadow duration-300 hover:shadow-xl">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Create Your Account</h1>
+            <p className="text-gray-600 dark:text-gray-300 mt-1">
+              Join <span className="text-purple-500 font-semibold">FresherBot</span> and kickstart your career journey.
+            </p>
           </div>
           <form className="space-y-6">
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label htmlFor="firstName" className="text-sm font-medium">
-                    First Name
-                  </label>
-                  <Input
-                    id="firstName"
-                    placeholder="John"
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="lastName" className="text-sm font-medium">
-                    Last Name
-                  </label>
-                  <Input
-                    id="lastName"
-                    placeholder="Doe"
-                    required
-                  />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
-                </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <Label htmlFor="firstName" className="text-sm font-medium text-gray-800 dark:text-gray-200">First Name</Label>
                 <Input
-                  id="email"
-                  placeholder="you@example.com"
-                  type="email"
+                  id="firstName"
+                  placeholder="John"
                   required
+                  className="mt-1 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:ring-purple-600 focus:border-purple-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 />
               </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="password" className="text-sm font-medium">
-                  Password
-                </label>
+              <div>
+                <Label htmlFor="lastName" className="text-sm font-medium text-gray-800 dark:text-gray-200">Last Name</Label>
                 <Input
-                  id="password"
-                  type="password"
-                  placeholder="••••••••"
+                  id="lastName"
+                  placeholder="Doe"
                   required
+                  className="mt-1 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:ring-purple-600 focus:border-purple-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 />
-              </div>
-              
-              <div className="space-y-2">
-                <span className="text-sm font-medium">I am a:</span>
-                <RadioGroup defaultValue="candidate" className="flex space-x-4">
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="candidate" id="candidate" />
-                    <Label htmlFor="candidate">Candidate</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="employer" id="employer" />
-                    <Label htmlFor="employer">Employer</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="college" id="college" />
-                    <Label htmlFor="college">College</Label>
-                  </div>
-                </RadioGroup>
-              </div>
-              
-              <div className="flex items-center space-x-2">
-                <Checkbox id="terms" />
-                <label
-                  htmlFor="terms"
-                  className="text-sm text-gray-600"
-                >
-                  I agree to the{" "}
-                  <Link to="/terms" className="text-fresherbot-blue hover:underline">
-                    Terms of Service
-                  </Link>{" "}
-                  and{" "}
-                  <Link to="/privacy" className="text-fresherbot-blue hover:underline">
-                    Privacy Policy
-                  </Link>
-                </label>
               </div>
             </div>
-            
-            <Button className="w-full bg-fresherbot-blue hover:bg-fresherbot-lightBlue">
+
+            <div>
+              <Label htmlFor="email" className="text-sm font-medium text-gray-800 dark:text-gray-200">Email Address</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+                className="mt-1 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:ring-purple-600 focus:border-purple-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="password" className="text-sm font-medium text-gray-800 dark:text-gray-200">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                required
+                className="mt-1 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:ring-purple-600 focus:border-purple-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">I am a:</span>
+              <RadioGroup defaultValue="candidate" className="flex flex-wrap gap-x-6 gap-y-3 mt-2 text-gray-800 dark:text-white">
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="candidate" id="candidate" className="border-purple-600" />
+                  <Label htmlFor="candidate" className="text-sm">Candidate</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="employer" id="employer" className="border-purple-600" />
+                  <Label htmlFor="employer" className="text-sm">Employer</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="college" id="college" className="border-purple-600" />
+                  <Label htmlFor="college" className="text-sm">College</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div className="flex items-start space-x-2">
+              <Checkbox id="terms" className="border-purple-600 text-purple-600" />
+              <Label htmlFor="terms" className="text-sm text-gray-600 dark:text-gray-300">
+                I agree to the{" "}
+                <Link to="/terms" className="text-purple-500 hover:underline font-semibold">Terms of Service</Link>{" "}
+                and{" "}
+                <Link to="/privacy" className="text-purple-500 hover:underline font-semibold">Privacy Policy</Link>.
+              </Label>
+            </div>
+
+            <Button className="w-full py-2 px-4 bg-purple-700 hover:bg-purple-800 text-white font-semibold rounded-md shadow-md transition ease-in-out duration-150">
               Create Account
             </Button>
           </form>
-          <div className="text-center text-sm">
-            <span className="text-gray-600">Already have an account?</span>{" "}
-            <Link to="/login" className="text-fresherbot-blue hover:underline font-medium">
-              Log in
-            </Link>
+
+          <div className="text-center text-sm text-gray-600 dark:text-gray-300 mt-6">
+            Already have an account?{" "}
+            <Link to="/login" className="text-purple-500 hover:underline font-semibold">Log in</Link>
           </div>
         </div>
       </main>

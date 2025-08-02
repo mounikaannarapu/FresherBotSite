@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 
 const TrustedBy = () => {
@@ -12,7 +11,7 @@ const TrustedBy = () => {
     { name: "Microsoft", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/2048px-Microsoft_logo.svg.png" },
     { name: "Amazon", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" },
   ];
-  
+
   const colleges = [
     { name: "Harvard", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/2/29/Harvard_shield_wreath.svg/1200px-Harvard_shield_wreath.svg.png" },
     { name: "MIT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/2560px-MIT_logo.svg.png" },
@@ -24,7 +23,7 @@ const TrustedBy = () => {
   ];
 
   return (
-    <section className="py-16 bg-beige-50">
+    <section className="py-16 bg-[#F6F3FE] dark:bg-gray-900 transition-colors duration-300">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,13 +32,19 @@ const TrustedBy = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl font-bold text-burgundy-900 mb-2">Our Partners</h2>
-          <p className="text-lg text-gray-600">Loved by these companies and colleges</p>
+          <h2 className="text-3xl font-bold text-[#6C3FC9] dark:text-purple-400 mb-2 transition-colors duration-300">
+            Our Partners
+          </h2>
+          <p className="text-lg text-gray-700 dark:text-gray-300 transition-colors duration-300">
+            Loved by these companies and colleges
+          </p>
         </motion.div>
-        
-        {/* Companies scrolling from left to right */}
+
+        {/* Companies */}
         <div className="mb-16 overflow-hidden">
-          <h3 className="text-xl font-semibold text-burgundy-800 mb-6 text-center">Top Companies</h3>
+          <h3 className="text-xl font-semibold text-[#7B65E8] dark:text-purple-300 mb-6 text-center transition-colors duration-300">
+            Top Companies
+          </h3>
           <motion.div
             initial={{ x: "-10%" }}
             animate={{ x: "-110%" }}
@@ -51,22 +56,25 @@ const TrustedBy = () => {
             }}
             className="flex gap-16 w-fit"
           >
-            {/* First set of logos */}
             {[...companies, ...companies].map((company, index) => (
-              <div 
-                key={`company1-${index}`} 
+              <div
+                key={`company1-${index}`}
                 className="flex flex-col items-center grayscale hover:grayscale-0 transition-all duration-300"
               >
                 <img src={company.logo} alt={company.name} className="h-12 object-contain" />
-                <span className="mt-2 text-sm text-burgundy-700">{company.name}</span>
+                <span className="mt-2 text-sm text-[#8B5CF6] dark:text-purple-300 transition-colors duration-300">
+                  {company.name}
+                </span>
               </div>
             ))}
           </motion.div>
         </div>
-        
-        {/* Colleges scrolling from right to left */}
+
+        {/* Colleges */}
         <div className="overflow-hidden">
-          <h3 className="text-xl font-semibold text-burgundy-800 mb-6 text-center">Partner Colleges</h3>
+          <h3 className="text-xl font-semibold text-[#7B65E8] dark:text-purple-300 mb-6 text-center transition-colors duration-300">
+            Partner Colleges
+          </h3>
           <motion.div
             initial={{ x: "-110%" }}
             animate={{ x: "-10%" }}
@@ -78,14 +86,15 @@ const TrustedBy = () => {
             }}
             className="flex gap-16 w-fit"
           >
-            {/* First set of logos */}
             {[...colleges, ...colleges].map((college, index) => (
-              <div 
-                key={`college1-${index}`} 
+              <div
+                key={`college1-${index}`}
                 className="flex flex-col items-center grayscale hover:grayscale-0 transition-all duration-300"
               >
                 <img src={college.logo} alt={college.name} className="h-16 object-contain" />
-                <span className="mt-2 text-sm text-burgundy-700">{college.name}</span>
+                <span className="mt-2 text-sm text-[#8B5CF6] dark:text-purple-300 transition-colors duration-300">
+                  {college.name}
+                </span>
               </div>
             ))}
           </motion.div>
