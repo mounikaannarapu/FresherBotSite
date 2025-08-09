@@ -1,14 +1,13 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/context/ThemeContext";  // use the hook, not direct context import
 
-interface NotFoundProps {
-  theme: "light" | "dark";
-  setTheme: (theme: "light" | "dark") => void;
-}
-
-const NotFound: React.FC<NotFoundProps> = ({ theme, setTheme }) => {
+const NotFound = () => {
   const location = useLocation();
+
+  // Use the custom hook to get theme and toggleTheme
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     console.error(
@@ -27,6 +26,8 @@ const NotFound: React.FC<NotFoundProps> = ({ theme, setTheme }) => {
         <Button
           className="bg-purple-600 hover:bg-purple-500 text-white"
           asChild
+          // Optional: You can add onClick to toggle the theme if you want
+          // onClick={toggleTheme}
         >
           <Link to="/">Return to Home</Link>
         </Button>

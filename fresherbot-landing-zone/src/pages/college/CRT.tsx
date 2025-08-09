@@ -9,12 +9,7 @@ import { GraduationCap, Users, BarChart, Building } from "lucide-react";
 import CountUp from "react-countup";
 import { motion } from "framer-motion";
 
-type Props = {
-  theme: string;
-  setTheme: (theme: string) => void;
-};
-
-const CRT: React.FC<Props> = ({ theme, setTheme }) => {
+const CRT: React.FC = () => {
   useEffect(() => {
     document.title = "Campus Recruitment Training - FresherBot";
   }, []);
@@ -23,72 +18,96 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
     {
       id: 1,
       title: "Aptitude Training",
-      description: "Comprehensive preparation for quantitative aptitude, logical reasoning, and verbal ability tests.",
+      description:
+        "Comprehensive preparation for quantitative aptitude, logical reasoning, and verbal ability tests.",
       features: [
         "Practice tests with company-specific patterns",
         "Time management strategies",
         "Video tutorials for complex topics",
-        "Regular mock tests"
-      ]
+        "Regular mock tests",
+      ],
     },
     {
       id: 2,
       title: "Technical Training",
-      description: "Domain-specific training for programming, data structures, algorithms, and other technical subjects.",
+      description:
+        "Domain-specific training for programming, data structures, algorithms, and other technical subjects.",
       features: [
         "Hands-on coding sessions",
         "Industry-relevant projects",
         "Expert-led workshops",
-        "Technical assessment preparation"
-      ]
+        "Technical assessment preparation",
+      ],
     },
     {
       id: 3,
       title: "Soft Skills Development",
-      description: "Essential communication and interpersonal skills training required for corporate success.",
+      description:
+        "Essential communication and interpersonal skills training required for corporate success.",
       features: [
         "Group discussion practice",
         "Interview preparation",
         "Business communication",
-        "Personality development"
-      ]
+        "Personality development",
+      ],
     },
     {
       id: 4,
       title: "HR Interview Preparation",
-      description: "Comprehensive preparation for HR rounds with mock interviews and feedback sessions.",
+      description:
+        "Comprehensive preparation for HR rounds with mock interviews and feedback sessions.",
       features: [
         "Common HR questions and answers",
         "Resume building workshops",
         "Body language training",
-        "Stress interview practice"
-      ]
-    }
+        "Stress interview practice",
+      ],
+    },
   ];
 
   const statistics = [
-    { value: 85, suffix: "%", label: "Placement Rate", icon: <GraduationCap className="h-6 w-6 text-fresherbot-blue" /> },
-    { value: 200, suffix: "+", label: "Partner Companies", icon: <Building className="h-6 w-6 text-fresherbot-blue" /> },
-    { value: 50000, suffix: "+", label: "Students Trained", icon: <Users className="h-6 w-6 text-fresherbot-blue" /> },
-    { value: 300, suffix: "+", label: "College Partners", icon: <BarChart className="h-6 w-6 text-fresherbot-blue" /> }
+    {
+      value: 85,
+      suffix: "%",
+      label: "Placement Rate",
+      icon: <GraduationCap className="h-6 w-6 text-fresherbot-blue" />,
+    },
+    {
+      value: 200,
+      suffix: "+",
+      label: "Partner Companies",
+      icon: <Building className="h-6 w-6 text-fresherbot-blue" />,
+    },
+    {
+      value: 50000,
+      suffix: "+",
+      label: "Students Trained",
+      icon: <Users className="h-6 w-6 text-fresherbot-blue" />,
+    },
+    {
+      value: 300,
+      suffix: "+",
+      label: "College Partners",
+      icon: <BarChart className="h-6 w-6 text-fresherbot-blue" />,
+    },
   ];
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar />
       <main className="flex-grow pt-16 container mx-auto px-4 py-12 mt-12">
         <div className="mb-12 bg-gradient-to-r from-blue-50 to-white dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-sm">
           <h1 className="text-4xl font-bold mb-4 text-fresherbot-blue dark:text-white">
             Campus Recruitment Training (CRT)
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
-            Prepare your students for successful campus placements with our comprehensive Campus Recruitment Training program.
-            Our industry-aligned training modules help students build the skills that employers are looking for.
+            Prepare your students for successful campus placements with our comprehensive Campus Recruitment Training
+            program. Our industry-aligned training modules help students build the skills that employers are looking for.
           </p>
         </div>
 
@@ -99,15 +118,13 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
           viewport={{ once: true }}
           variants={{
             hidden: { opacity: 0 },
-            visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+            visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
           }}
         >
           {statistics.map((stat, index) => (
             <motion.div key={index} variants={fadeIn}>
               <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-6 rounded-lg text-center shadow-sm hover:shadow-md transition-shadow">
-                <div className="inline-flex p-3 bg-blue-50 dark:bg-gray-700 rounded-full mb-4">
-                  {stat.icon}
-                </div>
+                <div className="inline-flex p-3 bg-blue-50 dark:bg-gray-700 rounded-full mb-4">{stat.icon}</div>
                 <p className="text-4xl font-bold text-fresherbot-blue dark:text-white">
                   <CountUp end={stat.value} duration={2.5} suffix={stat.suffix} />
                 </p>
@@ -126,7 +143,7 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
             viewport={{ once: true }}
             variants={{
               hidden: { opacity: 0 },
-              visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
             }}
           >
             {crtModules.map((module) => (
@@ -160,23 +177,23 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
               {
                 phase: "Phase 1: Foundation Building",
                 duration: "4 weeks",
-                desc: "Focus on fundamental concepts in aptitude, logical reasoning, and verbal ability. Introduction to technical subjects relevant to the students' domains."
+                desc: "Focus on fundamental concepts in aptitude, logical reasoning, and verbal ability. Introduction to technical subjects relevant to the students' domains.",
               },
               {
                 phase: "Phase 2: Skill Enhancement",
                 duration: "6 weeks",
-                desc: "Deep dive into advanced topics, hands-on projects, and regular practice tests. Introduction to soft skills training and interview preparation."
+                desc: "Deep dive into advanced topics, hands-on projects, and regular practice tests. Introduction to soft skills training and interview preparation.",
               },
               {
                 phase: "Phase 3: Mock Assessments",
                 duration: "2 weeks",
-                desc: "Full-length mock tests simulating actual company assessment patterns. Group discussion and mock interview sessions with detailed feedback."
+                desc: "Full-length mock tests simulating actual company assessment patterns. Group discussion and mock interview sessions with detailed feedback.",
               },
               {
                 phase: "Phase 4: Company-Specific Preparation",
                 duration: "Ongoing",
-                desc: "Targeted preparation for specific companies visiting the campus. Company-specific mock tests and interview preparation."
-              }
+                desc: "Targeted preparation for specific companies visiting the campus. Company-specific mock tests and interview preparation.",
+              },
             ].map((item, i) => (
               <div key={i}>
                 <div className="absolute -left-3 mt-1.5">
@@ -204,8 +221,8 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold mb-4">Partner with Us</h2>
             <p className="text-lg mb-6">
-              Enhance your students' placement opportunities with our proven Campus Recruitment Training program.
-              Let's work together to prepare your students for successful careers.
+              Enhance your students' placement opportunities with our proven Campus Recruitment Training program. Let's work
+              together to prepare your students for successful careers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="bg-white text-fresherbot-blue hover:bg-gray-100">
@@ -218,7 +235,7 @@ const CRT: React.FC<Props> = ({ theme, setTheme }) => {
           </div>
         </motion.div>
       </main>
-      <Footer theme={theme} setTheme={setTheme} />
+      <Footer />
     </div>
   );
 };

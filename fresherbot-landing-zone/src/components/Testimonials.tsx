@@ -1,13 +1,7 @@
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Card } from "@/components/ui/card";
-import { Quote, Star } from "lucide-react";
+"use client";
+
 import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
 
 const testimonials = [
   {
@@ -16,7 +10,6 @@ const testimonials = [
     author: "NTR",
     position: "Software Developer",
     company: "TechCorp",
-    stars: 5,
   },
   {
     quote:
@@ -24,7 +17,6 @@ const testimonials = [
     author: "Rahul Kumar",
     position: "Data Analyst",
     company: "Analytics Inc.",
-    stars: 5,
   },
   {
     quote:
@@ -32,7 +24,6 @@ const testimonials = [
     author: "RAM CHARAN",
     position: "HR Manager",
     company: "InnovateTech",
-    stars: 5,
   },
   {
     quote:
@@ -40,15 +31,15 @@ const testimonials = [
     author: "Dr. SANDEEP REDDY VANGA",
     position: "Placement Director",
     company: "Engineering College",
-    stars: 5,
   },
 ];
 
 export function Testimonials() {
   return (
     <section className="py-24 bg-[#f6f0ff] dark:bg-[#0f0c24] transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Section Header */}
+        <div className="text-center mb-20">
           <motion.span
             className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300 mb-4"
             initial={{ opacity: 0, y: -20 }}
@@ -76,63 +67,41 @@ export function Testimonials() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            Hear from our users about how FresherBot has helped them achieve their goals.
+            Hear from our users about how FresherBot helped them succeed.
           </motion.p>
         </div>
 
-        <Carousel className="w-full max-w-5xl mx-auto">
-          <CarouselContent>
-            {testimonials.map((testimonial, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2 pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <Card className="border-0 shadow-xl rounded-2xl bg-white dark:bg-[#1d1b36] h-full transition-colors duration-300">
-                    <div className="p-8 flex flex-col h-full">
-                      <div className="mb-4">
-                        {[...Array(testimonial.stars)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="inline-block h-5 w-5 text-yellow-500 fill-yellow-400 mr-1"
-                          />
-                        ))}
-                      </div>
-                      <Quote className="h-10 w-10 text-purple-300 dark:text-purple-500 mb-4" />
-                      <p className="text-lg text-gray-800 dark:text-gray-100 flex-grow mb-6">
-                        "{testimonial.quote}"
-                      </p>
-                      <div className="flex items-center mt-auto">
-                        <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center text-xl font-bold text-purple-600 dark:text-purple-300 mr-3">
-                          {testimonial.author.charAt(0)}
-                        </div>
-                        <div>
-                          <p className="font-semibold text-gray-900 dark:text-white">
-                            {testimonial.author}
-                          </p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            {testimonial.position}, {testimonial.company}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+        {/* Testimonials Grid */}
+        <div className="space-y-16">
+          {testimonials.map((testimonial, index) => (
+            <motion.div
+              key={index}
+              className="flex flex-col md:flex-row md:items-center md:justify-between gap-10 border-l-4 border-purple-400 pl-6 pr-2 py-4 dark:border-purple-600"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              {/* Quote */}
+              <div className="flex-1 relative">
+                <Quote className="absolute -top-6 -left-6 text-purple-200 dark:text-purple-700 w-12 h-12" />
+                <p className="text-xl leading-relaxed text-gray-800 dark:text-gray-100 italic">
+                  “{testimonial.quote}”
+                </p>
+              </div>
 
-          <div className="flex justify-center mt-8 gap-4">
-            <CarouselPrevious className="px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition 
-              bg-gradient-to-r from-purple-200 to-violet-300 text-purple-900 
-              dark:from-purple-700 dark:to-violet-800 dark:text-white" />
-            <CarouselNext className="px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition 
-              bg-gradient-to-r from-purple-200 to-violet-300 text-purple-900 
-              dark:from-purple-700 dark:to-violet-800 dark:text-white" />
-          </div>
-        </Carousel>
+              {/* Author */}
+              <div className="text-left md:text-right md:max-w-sm">
+                <p className="font-semibold text-purple-800 dark:text-purple-300 text-lg">
+                  {testimonial.author}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {testimonial.position}, {testimonial.company}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

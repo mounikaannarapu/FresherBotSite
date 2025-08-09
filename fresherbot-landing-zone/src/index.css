@@ -72,7 +72,10 @@
   }
 
   body {
+    /* This applies the theme to the entire app */
     @apply bg-background text-foreground font-sans antialiased;
+    /* Add a smooth transition for theme changes */
+    @apply transition-colors duration-300;
   }
 
   html {
@@ -94,15 +97,17 @@
     @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
   }
 
+  /* 💡 UPDATE these components to use your new color variables, e.g.: */
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-md hover:shadow-lg rounded-md;
+    @apply bg-primary hover:bg-primary-foreground text-primary-foreground transition-all shadow-md hover:shadow-lg rounded-md;
   }
 
   .btn-outline {
-    @apply border-2 border-slate-300 text-slate-700 hover:bg-slate-100 transition-all rounded-md;
+    @apply border-2 border-border text-foreground hover:bg-muted transition-all rounded-md;
   }
 
   .glass-card {
+    /* This one is more complex, you may want to keep the original for the 'glass' effect */
     @apply bg-white/80 backdrop-blur-md border border-slate-200 rounded-xl shadow-md;
   }
 
@@ -131,7 +136,7 @@
   }
 
   .border-bottom-highlight {
-    @apply border-b-2 border-blue-500;
+    @apply border-b-2 border-primary;
   }
 
   .pb-bottom-nav {

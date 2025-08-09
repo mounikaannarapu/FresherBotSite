@@ -1,211 +1,161 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useTheme } from "@/context/ThemeContext";
 
 const Hero = () => {
+  const { theme } = useTheme();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 200);
+    const timer = setTimeout(() => setIsVisible(true), 200);
     return () => clearTimeout(timer);
   }, []);
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i) => ({
+  const fadeUp: Variants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (i: number) => ({
       opacity: 1,
       y: 0,
       transition: {
         delay: 0.1 * i,
-        duration: 0.5,
+        duration: 0.6,
         ease: "easeOut",
       },
     }),
-  };
-
-  const imageAnimation = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        delay: 0.3,
-        duration: 0.6,
-        type: "spring",
-        stiffness: 100,
-      },
-    },
   };
 
   const stats = [
     {
       number: "16K+",
       label: "Businesses",
-      color: "#C9B8FF",
-      subtext: "Keeping projects on-track, more profitable and less-nightmarish.",
+      color: "#8B5CF6",
+      subtext: "Projects on-track and more profitable.",
     },
     {
       number: "1.4M+",
       label: "Client relationships",
-      color: "#D3C1FF",
-      subtext: "Managed each year. We just help keep the sparks flying.",
+      color: "#A78BFA",
+      subtext: "Managed with precision and transparency.",
     },
     {
       number: "17K+",
       label: "New projects",
-      color: "#B8A3FF",
-      subtext: "Created each week (then smashed out of ballparks, probably).",
+      color: "#C4B5FD",
+      subtext: "Launched weekly across industries.",
     },
     {
       number: "40M+",
       label: "Billable hours",
-      color: "#D0B2FF",
-      subtext: "Logged in 2024. That's 4,566 years of ka-chings.",
+      color: "#E5E0FF",
+      subtext: "Logged in 2024 — that’s serious productivity.",
     },
   ];
 
   return (
-    <section className="w-full overflow-hidden">
-      <div className="h-screen w-full relative">
-        {/* Background */}
-        <div className="absolute inset-0 w-full h-full">
+    <section className="w-full overflow-hidden transition-colors duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-white font-sans">
+      {/* Hero Section */}
+      <div className="relative h-screen flex items-center justify-center">
+        <div className="absolute inset-0">
           <img
-            src="public/Images/hero_wallpaper.avif"
-            alt="FresherBot Career Dashboard"
-            className="w-full h-full object-cover brightness-100"
+            src="/Images/hero_wallpaper.avif"
+            alt="Hero background"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 z-10 bg-[linear-gradient(to_right,#1F1B37_20%,transparent_80%)]" />
-          <div className="absolute inset-0 z-10 bg-[linear-gradient(to_top,#4E2A9E_1%,transparent_30%)]" />
-          <div className="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-[#4E2A9E] to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/30 dark:from-gray-900/80 dark:to-transparent" />
         </div>
 
-        {/* Content */}
-        <div className="relative h-full w-full flex items-center">
-          <div className="container mx-auto px-4 md:px-8 flex flex-col lg:flex-row items-center">
-            {/* Left */}
-            <div className="w-full lg:w-1/2 text-left pt-16 z-10">
-              <div className="max-w-xl">
-                <motion.h1
-                  custom={1}
-                  initial="hidden"
-                  animate={isVisible ? "visible" : "hidden"}
-                  variants={fadeUp}
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-white font-['Montserrat',sans-serif]"
-                >
-                  Building Your Career..? We’ve Got This{" "}
-                  <span className="text-[#8F76FF]">Together</span>
-                </motion.h1>
+        <div className="relative z-10 w-full max-w-6xl px-6 mx-auto text-center">
+          <motion.h1
+            custom={1}
+            initial="hidden"
+            animate={isVisible ? "visible" : "hidden"}
+            variants={fadeUp}
+            className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-snug tracking-tight text-white"
+          >
+            Build Your Career with <span className="text-[#A78BFA]">Confidence</span>
+          </motion.h1>
 
-                <motion.p
-                  custom={2}
-                  initial="hidden"
-                  animate={isVisible ? "visible" : "hidden"}
-                  variants={fadeUp}
-                  className="text-lg mb-6 text-white/90 font-['Montserrat',sans-serif] max-w-lg"
-                >
-                  Career Paths Tailored
-                  <span className="text-[#8F76FF] font-medium"> For Freshers</span>, your
-                  <span className="text-[#8F76FF] font-medium"> resourcing in check</span>, and your
-                  <span className="text-[#8F76FF] font-medium"> profits on point</span>. Finally, a
-                  management tool that actually manages.
-                </motion.p>
+          <motion.p
+            custom={2}
+            initial="hidden"
+            animate={isVisible ? "visible" : "hidden"}
+            variants={fadeUp}
+            className="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-white/90"
+          >
+            AI-powered tools and tailored paths made for freshers, with real results and zero fluff.
+          </motion.p>
 
-                {/* CTA Buttons */}
-                <motion.div
-                  custom={3}
-                  initial="hidden"
-                  animate={isVisible ? "visible" : "hidden"}
-                  variants={fadeUp}
-                  className="flex flex-col sm:flex-row gap-4 mb-8"
-                >
-                  <Button
-                    size="lg"
-                    className="bg-[#8B5CF6] hover:bg-[#7B65E8] text-white px-6 rounded-full font-medium shadow-lg"
-                    asChild
-                  >
-                    <Link to="/get-started">Get started for free</Link>
-                  </Button>
+          <motion.div
+            custom={3}
+            initial="hidden"
+            animate={isVisible ? "visible" : "hidden"}
+            variants={fadeUp}
+            className="mt-8 flex flex-col sm:flex-row gap-5 justify-center"
+          >
+            <Button
+              size="lg"
+              className="rounded-full px-8 py-4 text-white bg-[#8B5CF6] hover:bg-[#7B65E8] shadow-lg hover:scale-105 transition-transform"
+              asChild
+            >
+              <Link to="/get-started">Get Started</Link>
+            </Button>
 
-<Button
-  size="lg"
-  className="rounded-full font-medium px-6 py-2 transition-all duration-300 bg-[#7B65E8]/90 text-white border border-[#8F76FF] hover:bg-[#8B5CF6] hover:shadow-md hover:scale-105"
-  asChild
->
-  <Link to="/book-demo">Book a demo</Link>
-</Button>
+            <Button
+              size="lg"
+              className="rounded-full px-8 py-4 border border-white/50 text-white bg-white/10 hover:bg-white/20 hover:border-white transition-all"
+              asChild
+            >
+              <Link to="/book-demo">Book a Demo</Link>
+            </Button>
+          </motion.div>
 
-
-                </motion.div>
-
-                <motion.p
-                  custom={4}
-                  initial="hidden"
-                  animate={isVisible ? "visible" : "hidden"}
-                  variants={fadeUp}
-                  className="text-xs text-white/60 font-['Montserrat',sans-serif]"
-                >
-                  30 DAY TRIAL
-                  <br />
-                  NO CREDIT CARD REQUIRED
-                </motion.p>
-              </div>
-            </div>
-
-            {/* Right */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={imageAnimation}
-              className="w-full lg:w-1/2 h-full relative hidden lg:block"
-            />
-          </div>
+          <motion.p
+            custom={4}
+            initial="hidden"
+            animate={isVisible ? "visible" : "hidden"}
+            variants={fadeUp}
+            className="mt-4 text-sm text-white/60"
+          >
+            30-day free trial. No credit card required.
+          </motion.p>
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="relative bg-[#4E2A9E] w-full py-16">
-        <div className="absolute top-0 left-0 w-full h-[40px] bg-gradient-to-b from-[#4E2A9E] to-transparent backdrop-blur-md pointer-events-none" />
-        <div className="container mx-auto px-4">
+      {/* Stats Section */}
+      <div className="bg-[#F8FAFC] dark:bg-[#1F2937] py-20 transition-colors duration-300">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="text-center mb-8"
+            className="text-center mb-14"
           >
-            <h3 className="text-lg text-white mb-12">
-              Happy customers. Happier clients. And the least-stressed teams around.
+            <h3 className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-white">
+              Trusted by ambitious learners and modern teams
             </h3>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  viewport={{ once: true }}
-                  className="flex flex-col items-center text-left"
-                >
-                  <div className="w-full flex flex-col items-center md:items-start">
-                    <span
-                      className="text-4xl md:text-5xl font-bold mb-1"
-                      style={{ color: stat.color }}
-                    >
-                      {stat.number}
-                    </span>
-                    <span className="text-white font-medium mb-2">{stat.label}</span>
-                    <p className="text-white/70 text-sm max-w-[250px] text-center md:text-left">
-                      {stat.subtext}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+                className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transform hover:scale-105 transition-transform duration-300 text-center"
+              >
+                <h4 className="text-4xl font-bold" style={{ color: stat.color }}>
+                  {stat.number}
+                </h4>
+                <p className="text-gray-800 dark:text-white font-medium mt-2">{stat.label}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{stat.subtext}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

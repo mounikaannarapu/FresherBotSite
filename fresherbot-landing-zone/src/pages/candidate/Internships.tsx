@@ -15,7 +15,7 @@ import {
 import CountUp from "react-countup";
 import { motion } from "framer-motion";
 
-const Internships = ({ theme, setTheme }) => {
+const Internships: React.FC = () => {
   const [activeTab, setActiveTab] = useState("long-term");
   const [mounted, setMounted] = useState(false);
 
@@ -24,16 +24,16 @@ const Internships = ({ theme, setTheme }) => {
     document.title = "Internships - FresherBot";
   }, []);
 
-  const longTermInternships = [/* ... same as before ... */];
-  const shortTermInternships = [/* ... same as before ... */];
-  const apsceInternships = [/* ... same as before ... */];
+  const longTermInternships = [/* ... your data ... */];
+  const shortTermInternships = [/* ... your data ... */];
+  const apsceInternships = [/* ... your data ... */];
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
   };
 
-  const renderInternships = (internships) => (
+  const renderInternships = (internships: any[]) => (
     <motion.div
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       initial="hidden"
@@ -80,7 +80,7 @@ const Internships = ({ theme, setTheme }) => {
                   <Banknote className="h-4 w-4 mr-2 text-gray-500" /> {internship.stipend}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-3">
-                  {internship.tags.map((tag, index) => (
+                  {internship.tags.map((tag: string, index: number) => (
                     <Badge key={index} variant="outline">{tag}</Badge>
                   ))}
                 </div>
@@ -99,7 +99,7 @@ const Internships = ({ theme, setTheme }) => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar />
       <main className="flex-grow pt-16 container mx-auto px-4 py-12 mt-12">
         <div className="bg-gradient-to-r from-blue-50 to-white dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl mb-10 shadow-sm">
           <h1 className="text-4xl font-bold mb-4 text-fresherbot-blue">Internship Opportunities</h1>
@@ -177,7 +177,7 @@ const Internships = ({ theme, setTheme }) => {
           </TabsContent>
         </Tabs>
       </main>
-      <Footer theme={theme} setTheme={setTheme} />
+      <Footer />
     </div>
   );
 };

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -32,61 +31,48 @@ import CollegeLMS from "./pages/college/LMS";
 import CollegeCRT from "./pages/college/CRT";
 import CollegeHRCC from "./pages/college/HRCC";
 
+// New page import
+import BuiltForStudents from "./pages/BuiltForStudents";
+
 const queryClient = new QueryClient();
 
 const App = () => {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const storedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    return storedTheme || "light";
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
   return (
-    <div className="bg-white text-black dark:bg-gray-900 dark:text-white min-h-screen transition-colors duration-300">
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Navbar theme={theme} setTheme={setTheme} />
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Navbar />
+          <div className="min-h-screen"> {/* Removed theme classes here */}
             <Routes>
-              <Route path="/" element={<Index theme={theme} setTheme={setTheme} />} />
-              <Route path="/why-fresherbot" element={<Index theme={theme} setTheme={setTheme} />} />
+              <Route path="/" element={<Index />} />
+              <Route path="/why-fresherbot" element={<Index />} />
+              <Route path="/candidate" element={<Candidate />} />
+              <Route path="/candidate/blog" element={<CandidateBlog />} />
+              <Route path="/candidate/programs" element={<CandidatePrograms />} />
+              <Route path="/candidate/internships" element={<CandidateInternships />} />
+              <Route path="/employer" element={<Employer />} />
+              <Route path="/employer/hiring-assessments" element={<EmployerHiringAssessments />} />
+              <Route path="/employer/hackathon" element={<EmployerHackathon />} />
+              <Route path="/employer/campus-hiring" element={<EmployerCampusHiring />} />
+              <Route path="/college" element={<College />} />
+              <Route path="/college/lms" element={<CollegeLMS />} />
+              <Route path="/college/crt" element={<CollegeCRT />} />
+              <Route path="/college/hrcc" element={<CollegeHRCC />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
 
-              <Route path="/candidate" element={<Candidate theme={theme} setTheme={setTheme} />} />
-              <Route path="/candidate/blog" element={<CandidateBlog theme={theme} setTheme={setTheme} />} />
-              <Route path="/candidate/programs" element={<CandidatePrograms theme={theme} setTheme={setTheme} />} />
-              <Route path="/candidate/internships" element={<CandidateInternships theme={theme} setTheme={setTheme} />} />
-
-              <Route path="/employer" element={<Employer theme={theme} setTheme={setTheme} />} />
-              <Route path="/employer/hiring-assessments" element={<EmployerHiringAssessments theme={theme} setTheme={setTheme} />} />
-              <Route path="/employer/hackathon" element={<EmployerHackathon theme={theme} setTheme={setTheme} />} />
-              <Route path="/employer/campus-hiring" element={<EmployerCampusHiring theme={theme} setTheme={setTheme} />} />
-
-              <Route path="/college" element={<College theme={theme} setTheme={setTheme} />} />
-              <Route path="/college/lms" element={<CollegeLMS theme={theme} setTheme={setTheme} />} />
-              <Route path="/college/crt" element={<CollegeCRT theme={theme} setTheme={setTheme} />} />
-              <Route path="/college/hrcc" element={<CollegeHRCC theme={theme} setTheme={setTheme} />} />
-
-              <Route path="/login" element={<Login theme={theme} setTheme={setTheme} />} />
-              <Route path="/register" element={<Register theme={theme} setTheme={setTheme} />} />
+              {/* New route */}
+              <Route path="/built-for-students" element={<BuiltForStudents />} />
 
               <Route path="/404" element={<NotFound />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
-    </div>
+          </div>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 };
 

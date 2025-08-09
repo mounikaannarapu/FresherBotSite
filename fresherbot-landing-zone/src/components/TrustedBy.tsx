@@ -1,105 +1,227 @@
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+
+const companies = [
+  "Google",
+  "Microsoft",
+  "Amazon",
+  "Apple",
+  "Facebook",
+  "Tesla",
+  "Intel",
+  "IBM",
+  "Netflix",
+  "Salesforce",
+];
+
+const colleges = [
+  "IIT Bombay",
+  "MIT",
+  "Stanford",
+  "Harvard",
+  "Oxford",
+  "Cambridge",
+  "Caltech",
+  "ETH Zurich",
+  "Tsinghua",
+  "Imperial College",
+];
 
 const TrustedBy = () => {
-  const companies = [
-    { name: "LG", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/LG_logo_%282015%29.svg/2560px-LG_logo_%282015%29.svg.png" },
-    { name: "Wipro", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Wipro_Primary_Logo_Color_RGB.svg/2560px-Wipro_Primary_Logo_Color_RGB.svg.png" },
-    { name: "Cipla", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Cipla_Logo.svg/1200px-Cipla_Logo.svg.png" },
-    { name: "Practo", logo: "https://upload.wikimedia.org/wikipedia/en/c/c2/Practo_new_logo.png" },
-    { name: "Treebo", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Treebo_Hotels_Logo.svg/2560px-Treebo_Hotels_Logo.svg.png" },
-    { name: "Google", logo: "https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" },
-    { name: "Microsoft", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/2048px-Microsoft_logo.svg.png" },
-    { name: "Amazon", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" },
-  ];
+  const wheelRef = useRef<HTMLCanvasElement>(null);
+  const [isDark, setIsDark] = useState(false);
 
-  const colleges = [
-    { name: "Harvard", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/2/29/Harvard_shield_wreath.svg/1200px-Harvard_shield_wreath.svg.png" },
-    { name: "MIT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/2560px-MIT_logo.svg.png" },
-    { name: "Stanford", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Stanford_Cardinal_logo.svg/1280px-Stanford_Cardinal_logo.svg.png" },
-    { name: "IIT Delhi", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/1/1c/IIT_Delhi_Logo.svg/1200px-IIT_Delhi_Logo.svg.png" },
-    { name: "IIT Bombay", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/IIT_Bombay_color_logo.png/220px-IIT_Bombay_color_logo.png" },
-    { name: "Oxford", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/1024px-Oxford-University-Circlet.svg.png" },
-    { name: "Cambridge", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/University_of_Cambridge_coat_of_arms_official.svg/1200px-University_of_Cambridge_coat_of_arms_official.svg.png" },
-  ];
+  // Detect theme (light/dark)
+  useEffect(() => {
+    const updateTheme = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // Draw rotating companies wheel on canvas
+  useEffect(() => {
+    const canvas = wheelRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const size = 460;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = `${size}px`;
+    canvas.style.height = `${size}px`;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+
+    const centerX = size / 2;
+    const centerY = size / 2;
+    const radius = 170;
+
+    let frameId: number;
+
+    function draw() {
+      ctx.clearRect(0, 0, size, size);
+
+      // Center circle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 90, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? "#7C3AED" : "#C4B5FD";
+      ctx.shadowColor = isDark ? "#A78BFA" : "#7C3AED";
+      ctx.shadowBlur = 30;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Center label
+      ctx.fillStyle = isDark ? "#FAFAFA" : "#312E81";
+      ctx.font = "bold 28px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Companies", centerX, centerY);
+
+      const time = Date.now() * 0.00007;
+
+      companies.forEach((company, i) => {
+        const angle = (2 * Math.PI * i) / companies.length + time;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+
+        const hue = (i * 36) % 360;
+        const glowColor = `hsl(${hue}, 70%, 60%)`;
+
+        const grad = ctx.createRadialGradient(x, y, 15, x, y, 40);
+        grad.addColorStop(0, glowColor);
+        grad.addColorStop(1, isDark ? "#00000088" : "#FFFFFF88");
+
+        ctx.beginPath();
+        ctx.fillStyle = grad;
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 20;
+        ctx.arc(x, y, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // ✅ Adaptive text color based on theme
+        ctx.fillStyle = isDark ? "#FFFFFF" : "#111827";
+        ctx.font = "bold 16px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(company, x, y);
+      });
+
+      frameId = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(frameId);
+  }, [isDark]);
 
   return (
-    <section className="py-16 bg-[#F6F3FE] dark:bg-gray-900 transition-colors duration-300">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10"
-        >
-          <h2 className="text-3xl font-bold text-[#6C3FC9] dark:text-purple-400 mb-2 transition-colors duration-300">
-            Our Partners
-          </h2>
-          <p className="text-lg text-gray-700 dark:text-gray-300 transition-colors duration-300">
-            Loved by these companies and colleges
-          </p>
-        </motion.div>
+    <section
+      className="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-700 select-none"
+      aria-label="Trusted by companies and colleges"
+    >
+      <div className="max-w-7xl mx-auto px-8 mb-12 text-center">
+        <h2 className="text-5xl font-extrabold text-purple-600 dark:text-purple-400 mb-3">
+          Trusted By The Best
+        </h2>
+        <p className="text-lg max-w-3xl mx-auto text-gray-700 dark:text-gray-300">
+          FresherBot connects the brightest companies and top colleges to empower your future.
+        </p>
+      </div>
 
-        {/* Companies */}
-        <div className="mb-16 overflow-hidden">
-          <h3 className="text-xl font-semibold text-[#7B65E8] dark:text-purple-300 mb-6 text-center transition-colors duration-300">
-            Top Companies
-          </h3>
-          <motion.div
-            initial={{ x: "-10%" }}
-            animate={{ x: "-110%" }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 30,
-              ease: "linear"
-            }}
-            className="flex gap-16 w-fit"
-          >
-            {[...companies, ...companies].map((company, index) => (
-              <div
-                key={`company1-${index}`}
-                className="flex flex-col items-center grayscale hover:grayscale-0 transition-all duration-300"
-              >
-                <img src={company.logo} alt={company.name} className="h-12 object-contain" />
-                <span className="mt-2 text-sm text-[#8B5CF6] dark:text-purple-300 transition-colors duration-300">
-                  {company.name}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+      <div className="flex flex-col md:flex-row items-center justify-center gap-24 max-w-7xl mx-auto px-8">
+        {/* Left side: Companies wheel */}
+        <div
+          className="w-[460px] h-[460px] flex justify-center drop-shadow-2xl rounded-full"
+          aria-label="Companies rotating wheel"
+        >
+          <canvas ref={wheelRef} />
         </div>
 
-        {/* Colleges */}
-        <div className="overflow-hidden">
-          <h3 className="text-xl font-semibold text-[#7B65E8] dark:text-purple-300 mb-6 text-center transition-colors duration-300">
-            Partner Colleges
-          </h3>
-          <motion.div
-            initial={{ x: "-110%" }}
-            animate={{ x: "-10%" }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 30,
-              ease: "linear"
-            }}
-            className="flex gap-16 w-fit"
-          >
-            {[...colleges, ...colleges].map((college, index) => (
+        {/* Right side: Colleges glowing orbit layout */}
+        <div
+          className="relative w-[360px] h-[460px] flex items-center justify-center"
+          aria-label="Top colleges glowing layout"
+        >
+          {colleges.map((college, i) => {
+            const total = colleges.length;
+            const angle = (360 / total) * i - 90;
+            const radius = 150;
+            const rad = (angle * Math.PI) / 180;
+            const x = Math.cos(rad) * radius;
+            const y = Math.sin(rad) * radius;
+
+            const hue = (i * 36) % 360;
+            const glowColor = `hsl(${hue}, 70%, 60%)`;
+
+            return (
               <div
-                key={`college1-${index}`}
-                className="flex flex-col items-center grayscale hover:grayscale-0 transition-all duration-300"
+                key={college}
+                style={{
+                  position: "absolute",
+                  left: `calc(50% + ${x}px)`,
+                  top: `calc(50% + ${y}px)`,
+                  transform: "translate(-50%, -50%)",
+                  animation: `popIn 0.6s ease ${(i * 0.1).toFixed(2)}s both`,
+                }}
+                className="group"
               >
-                <img src={college.logo} alt={college.name} className="h-16 object-contain" />
-                <span className="mt-2 text-sm text-[#8B5CF6] dark:text-purple-300 transition-colors duration-300">
-                  {college.name}
-                </span>
+                <div
+                  className="w-24 h-24 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105"
+                  style={{
+                    background: `radial-gradient(circle, ${glowColor}, transparent 70%)`,
+                    boxShadow: `0 0 12px ${glowColor}`,
+                  }}
+                >
+                  <span
+                    className={`text-sm font-bold text-center px-2 ${
+                      isDark ? "text-white" : "text-gray-900"
+                    }`}
+                    style={{
+                      textShadow: `0 0 4px rgba(255,255,255,0.5)`,
+                    }}
+                  >
+                    {college}
+                  </span>
+                </div>
               </div>
-            ))}
-          </motion.div>
+            );
+          })}
+
+          {/* Center label */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+            bg-purple-600 dark:bg-purple-400 text-white dark:text-gray-900 rounded-full px-6 py-2
+            font-extrabold select-none shadow-lg"
+            style={{ boxShadow: "0 0 15px 5px rgba(123, 63, 228, 0.7)" }}
+          >
+            Top Colleges
+          </div>
+
+          {/* Orbit ring */}
+          <div className="absolute w-[320px] h-[320px] rounded-full border-2 border-purple-300 dark:border-purple-600 opacity-40"></div>
         </div>
       </div>
+
+      {/* Animations */}
+      <style>{`
+        @keyframes popIn {
+          0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+          }
+          100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+          }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,53 +1,73 @@
-// src/components/Navbar.tsx
-
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState, useRef } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import logo from "/Images/fresherbotlogo.png";
-import { motion, Variants } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
-  FaLaptopCode, FaUsers, FaCubes, FaChartLine,
-  FaCube, FaDraftingCompass, FaTasks, FaChartPie
+  FaLaptopCode,
+  FaUsers,
+  FaCube,
+  FaDraftingCompass,
+  FaTasks,
+  FaUserCircle,
+  FaSignInAlt,
+  FaUserPlus,
+  FaBrain,
+  FaFileAlt,
+  FaChartLine,
+  FaBriefcase,
+  FaCommentDots,
 } from "react-icons/fa";
 import React from "react";
-import ThemeToggle from "./ThemeToggle"; // ✅ Import added
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "@/context/ThemeContext";
 
-interface NavbarProps {
-  theme: "light" | "dark";
-  setTheme: React.Dispatch<React.SetStateAction<"light" | "dark">>;
-}
-
-const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
+const Navbar: React.FC = () => {
   const isMobile = useIsMobile();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
+  const { theme } = useTheme();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const userName = "John";
 
-  const dropdownItems = [
-    { icon: <FaLaptopCode className="text-purple-400 text-xl" />, title: "Built For Students", description: "Streamline workflows and collaborate securely with your IT clients" },
-    { icon: <FaUsers className="text-purple-500 text-xl" />, title: "Solving Colleges", description: "Deliver client projects on time and within budget" },
-    { icon: <FaCubes className="text-purple-600 text-xl" />, title: "Tech-Tutorials", description: "Collaborate across departments to build better products" },
-    { icon: <FaChartLine className="text-purple-400 text-xl" />, title: "Manage Students Analytics", description: "Manage creative projects and client relationships smoothly" },
+  const whyFresherbotItems = [
+    { icon: <FaLaptopCode className="text-purple-500 text-lg" />, title: "Built For Students", description: "AI-powered prep for every interview", link: "/built-for-students" },
+    { icon: <FaUsers className="text-purple-600 text-lg" />, title: "Solving Colleges", description: "Tools for campus placement success", link: "/solving-colleges" },
+    { icon: <FaBrain className="text-purple-400 text-lg" />, title: "AI Interview Coach", description: "Mock interviews with instant feedback", link: "/ai-interview-coach" },
+    { icon: <FaCommentDots className="text-purple-500 text-lg" />, title: "Community Support", description: "Peer Q&A and mentorship", link: "/community" },
   ];
 
-  const productDropdownItems = [
-    { icon: <FaCube className="text-purple-400 text-xl" />, title: "Read our blog", description: "AI-powered resume screening and job matching." },
-    { icon: <FaDraftingCompass className="text-purple-500 text-xl" />, title: "Placement Gateway Program", description: "Build beautiful and professional resumes in minutes." },
-    { icon: <FaTasks className="text-purple-600 text-xl" />, title: "Industry Specific Training", description: "Keep your job search and applications organized." },
-    { icon: <FaChartPie className="text-purple-400 text-xl" />, title: "Skill AI Lab", description: "Track your application performance and insights." },
+  const productItems = [
+    { icon: <FaCube className="text-purple-400 text-lg" />, title: "Resume Builder", description: "Craft a professional resume in minutes", link: "/resume-builder" },
+    { icon: <FaDraftingCompass className="text-purple-500 text-lg" />, title: "Placement Gateway", description: "Access curated job opportunities", link: "/placement-gateway" },
+    { icon: <FaTasks className="text-purple-600 text-lg" />, title: "Skill AI Lab", description: "Hands-on projects and tutorials", link: "/skill-ai-lab" },
+    { icon: <FaFileAlt className="text-purple-500 text-lg" />, title: "Resume Analyzer", description: "ATS-optimized resume feedback", link: "/resume-analyzer" },
+    { icon: <FaBriefcase className="text-purple-600 text-lg" />, title: "Internship Matcher", description: "AI-matched internships for you", link: "/internship-matcher" },
+    { icon: <FaChartLine className="text-purple-400 text-lg" />, title: "Career Dashboard", description: "Track learning and placement goals", link: "/career-dashboard" },
   ];
 
-  const navAnimation: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.3,
-        ease: [0.42, 0, 0.58, 1] as [number, number, number, number],
-      },
-    },
+  const authItems = [
+    { icon: <FaSignInAlt className="text-purple-400 text-lg" />, title: "Login", description: "Access your account", link: "/login" },
+    { icon: <FaUserPlus className="text-purple-500 text-lg" />, title: "Create Account", description: "Start your journey with us", link: "/register" },
+  ];
+
+  const userMenuItems = [
+    { title: "Dashboard", link: "/dashboard" },
+    { title: "Profile", link: "/profile" },
+    { title: "Logout", action: () => setIsLoggedIn(false) },
+  ];
+
+  const mobileMenuVariants: Variants = {
+    closed: { y: "-100vh", transition: { duration: 0.4 } },
+    open: { y: "0", transition: { duration: 0.4 } },
+  };
+
+  const dropdownVariants: Variants = {
+    hidden: { opacity: 0, y: -10 },
+    visible: { opacity: 1, y: 0 },
   };
 
   const handleHover = (menu: string) => {
@@ -56,90 +76,155 @@ const Navbar: React.FC<NavbarProps> = ({ theme, setTheme }) => {
   };
 
   const handleLeave = () => {
-    hoverTimeout.current = setTimeout(() => setHoveredMenu(null), 200);
+    hoverTimeout.current = setTimeout(() => setHoveredMenu(null), 150);
   };
 
-  const renderDropdown = (items: any[], offsetClass: string) => (
+  const renderDropdown = (items: any[], menuType: string) => (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.2 }}
-      className={`absolute top-full ${offsetClass} mt-2 w-[600px] bg-white text-black shadow-lg rounded-xl p-5 grid grid-cols-2 gap-4 z-50`}
+      initial="hidden"
+      animate="visible"
+      exit="hidden"
+      variants={dropdownVariants}
+      className="absolute top-full mt-2 rounded-md border border-gray-200 dark:border-zinc-700 shadow-lg bg-white dark:bg-zinc-800 z-[999] w-80 max-h-[70vh] overflow-y-auto"
+      onMouseEnter={() => handleHover(menuType)}
+      onMouseLeave={handleLeave}
     >
       {items.map((item, idx) => (
-        <div key={idx} className="flex gap-3 items-start hover:bg-gray-100 p-3 rounded-lg cursor-pointer transition">
-          <div className="mt-1">{item.icon}</div>
+        <Link
+          key={idx}
+          to={item.link}
+          className="flex items-start gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors"
+          onClick={() => setHoveredMenu(null)}
+        >
+          <div>{item.icon}</div>
           <div>
-            <h4 className="font-semibold text-sm">{item.title}</h4>
-            <p className="text-gray-600 text-sm">{item.description}</p>
+            <div className="font-medium text-sm text-black dark:text-white">{item.title}</div>
+            <p className="text-xs text-gray-800 dark:text-gray-200">{item.description}</p>
           </div>
-        </div>
+        </Link>
       ))}
+    </motion.div>
+  );
+
+  const renderUserMenu = (items: any[]) => (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      exit="hidden"
+      variants={dropdownVariants}
+      className="absolute top-full right-0 mt-2 w-44 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 shadow-lg rounded-md py-2 z-[999]"
+      onMouseEnter={() => handleHover("user")}
+      onMouseLeave={handleLeave}
+    >
+      {items.map((item, idx) =>
+        item.link ? (
+          <Link
+            key={idx}
+            to={item.link}
+            className="block px-4 py-2 text-sm text-black dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-700"
+            onClick={() => setHoveredMenu(null)}
+          >
+            {item.title}
+          </Link>
+        ) : (
+          <button
+            key={idx}
+            className="w-full text-left px-4 py-2 text-sm text-black dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-700"
+            onClick={() => {
+              item.action?.();
+              setHoveredMenu(null);
+            }}
+          >
+            {item.title}
+          </button>
+        )
+      )}
     </motion.div>
   );
 
   return (
     <motion.nav
-      initial="hidden"
-      animate="visible"
-      variants={navAnimation}
-      className="w-full py-4 fixed top-0 left-0 right-0 z-50 bg-[#6B21A8] shadow-md"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 overflow-visible
+        ${theme === "dark"
+          ? "bg-black/70 border-zinc-800 text-white"
+          : "bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] text-white border-transparent"
+        }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <Link to="/" className="flex items-center">
+      <div className="container mx-auto px-4 md:px-8 flex justify-between items-center h-[60px] overflow-visible relative">
+        <Link to="/" className="flex items-center gap-2">
           <img src={logo} alt="FresherBot Logo" className="h-8" />
         </Link>
 
         {isMobile ? (
           <>
-            <Button variant="ghost" size="icon" onClick={() => setMenuOpen(!menuOpen)} className="text-purple-400">
-              <Menu className="h-6 w-6" />
-            </Button>
-            {menuOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className="absolute top-16 right-0 left-0 bg-[#6B21A8] py-4 px-6 shadow-lg"
-              >
-                <div className="flex flex-col space-y-3 text-purple-400">
-                  <Link to="/why-fresherbot">Why FresherBot</Link>
-                  <Link to="/product">Product</Link>
-                  <Link to="/compare-us">Compare Us</Link>
-                  <div className="pt-3 border-t border-purple-700">
-                    <div className="flex items-center gap-3">
-                      {/* ✅ Theme Toggle in mobile */}
-                      <ThemeToggle theme={theme} setTheme={setTheme} />
-                      <Button className="flex-1 bg-purple-700 text-white" asChild><Link to="/login">Login</Link></Button>
-                      <Button className="flex-1 bg-purple-600 text-white" asChild><Link to="/register">Register</Link></Button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <Button variant="ghost" size="icon" onClick={() => setMenuOpen(!menuOpen)}>
+                {menuOpen ? <X /> : <Menu />}
+              </Button>
+            </div>
+            <AnimatePresence>
+              {menuOpen && (
+                <motion.div
+                  initial="closed"
+                  animate="open"
+                  exit="closed"
+                  variants={mobileMenuVariants}
+                  className="fixed inset-0 bg-white dark:bg-zinc-900 z-[999] p-6 pt-20 overflow-y-auto"
+                >
+                  {/* Add mobile menu content here if needed */}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </>
         ) : (
-          <div className="flex items-center space-x-8 relative">
+          <div className="flex items-center space-x-6 text-sm font-medium text-white relative z-[999]">
             <div onMouseEnter={() => handleHover("why")} onMouseLeave={handleLeave} className="relative">
-              <Link to="/why-fresherbot" className="text-violet-100 font-semibold hover:text-purple-300">Why FresherBot</Link>
-              {hoveredMenu === "why" && renderDropdown(dropdownItems, "-left-[560px]")}
+              <span className="cursor-pointer flex items-center gap-1 hover:text-yellow-300">
+                Why FresherBot <ChevronDown className="w-4 h-4" />
+              </span>
+              <AnimatePresence>
+                {hoveredMenu === "why" && renderDropdown(whyFresherbotItems, "why")}
+              </AnimatePresence>
             </div>
+
             <div onMouseEnter={() => handleHover("product")} onMouseLeave={handleLeave} className="relative">
-              <Link to="/product" className="text-violet-100 font-semibold hover:text-purple-300">Product</Link>
-              {hoveredMenu === "product" && renderDropdown(productDropdownItems, "-left-[600px]")}
+              <span className="cursor-pointer flex items-center gap-1 hover:text-yellow-300">
+                Product <ChevronDown className="w-4 h-4" />
+              </span>
+              <AnimatePresence>
+                {hoveredMenu === "product" && renderDropdown(productItems, "product")}
+              </AnimatePresence>
             </div>
-            <Link to="/compare-us" className="text-violet-100 font-semibold hover:text-purple-300">Compare Us</Link>
 
-            {/* ✅ Theme Toggle in desktop */}
-            <ThemeToggle theme={theme} setTheme={setTheme} />
+            <Link to="/blog" className="hover:text-yellow-300">Blog</Link>
 
-            <Button variant="ghost" className="text-violet-100 font-semibold hover:text-purple-300" asChild>
-              <Link to="/login">Login</Link>
-            </Button>
-            <Button variant="ghost" className="text-violet-100 font-semibold hover:text-purple-300" asChild>
-              <Link to="/register">Register</Link>
-            </Button>
+            <div className="flex items-center space-x-4 ml-4">
+              <ThemeToggle />
+              {isLoggedIn ? (
+                <div onMouseEnter={() => handleHover("user")} onMouseLeave={handleLeave} className="relative">
+                  <button className="flex items-center gap-2 hover:text-yellow-300">
+                    <FaUserCircle className="w-6 h-6" />
+                    <span>{userName}</span>
+                  </button>
+                  <AnimatePresence>
+                    {hoveredMenu === "user" && renderUserMenu(userMenuItems)}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <div onMouseEnter={() => handleHover("auth")} onMouseLeave={handleLeave} className="relative">
+                  <button className="flex items-center gap-2 hover:text-yellow-300">
+                    <FaUserCircle className="w-6 h-6" />
+                    <span>Hello, Sign In</span>
+                  </button>
+                  <AnimatePresence>
+                    {hoveredMenu === "auth" && renderDropdown(authItems, "auth")}
+                  </AnimatePresence>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>

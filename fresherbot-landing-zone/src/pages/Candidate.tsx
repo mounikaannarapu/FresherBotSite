@@ -7,23 +7,16 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-  CardTitle
+  CardTitle,
 } from "@/components/ui/card";
-import {
-  BookOpen,
-  GraduationCap,
-  Briefcase,
-  ArrowRight
-} from "lucide-react";
+import { BookOpen, GraduationCap, Briefcase, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
+import { useTheme } from "@/context/ThemeContext";
 
-type CandidateProps = {
-  theme: "light" | "dark";
-  setTheme: React.Dispatch<React.SetStateAction<"light" | "dark">>;
-};
+const Candidate: React.FC = () => {
+  const { theme } = useTheme();
 
-const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
   const candidateOptions = [
     {
       title: "Blog",
@@ -31,7 +24,7 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
         "Read our latest articles and updates on career development, interview tips, and industry trends.",
       link: "/candidate/blog",
       external: true,
-      icon: <BookOpen className="h-6 w-6 text-fresherbot-blue" />
+      icon: <BookOpen className="h-6 w-6 text-fresherbot-blue" />,
     },
     {
       title: "Programs",
@@ -39,7 +32,7 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
         "Explore our training programs designed to equip you with in-demand skills for today's job market.",
       link: "/candidate/programs",
       external: false,
-      icon: <GraduationCap className="h-6 w-6 text-fresherbot-blue" />
+      icon: <GraduationCap className="h-6 w-6 text-fresherbot-blue" />,
     },
     {
       title: "Internships",
@@ -47,8 +40,8 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
         "Find internship opportunities across various domains and durations to kickstart your career.",
       link: "/candidate/internships",
       external: false,
-      icon: <Briefcase className="h-6 w-6 text-fresherbot-blue" />
-    }
+      icon: <Briefcase className="h-6 w-6 text-fresherbot-blue" />,
+    },
   ];
 
   const fadeIn = {
@@ -56,13 +49,13 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 }
-    }
+      transition: { duration: 0.6 },
+    },
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar />
 
       <main className="flex-grow pt-16 container mx-auto px-4 py-12">
         <div className="bg-gradient-to-r from-blue-50 to-white dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl mb-12 shadow-sm">
@@ -70,7 +63,7 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
             For Candidates
           </h1>
           <div className="max-w-3xl mb-8">
-            <p className="text-lg mb-4">
+            <p className="text-lg mb-4 leading-relaxed">
               FresherBot is designed to help you launch your career successfully.
               Whether you're looking for training programs, internship opportunities,
               or valuable career insights, we have resources to support your professional journey.
@@ -87,8 +80,8 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
             hidden: { opacity: 0 },
             visible: {
               opacity: 1,
-              transition: { staggerChildren: 0.2 }
-            }
+              transition: { staggerChildren: 0.2 },
+            },
           }}
         >
           {candidateOptions.map((option, index) => (
@@ -105,9 +98,12 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
                 </CardContent>
                 <CardFooter>
                   {option.external ? (
-                    <Button className="w-full bg-fresherbot-blue hover:bg-fresherbot-lightBlue" asChild>
+                    <Button
+                      className="w-full bg-fresherbot-blue hover:bg-fresherbot-lightBlue"
+                      asChild
+                    >
                       <a
-                        href="https://www.google.com"
+                        href={option.link}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -116,7 +112,10 @@ const Candidate: React.FC<CandidateProps> = ({ theme, setTheme }) => {
                       </a>
                     </Button>
                   ) : (
-                    <Button className="w-full bg-fresherbot-blue hover:bg-fresherbot-lightBlue" asChild>
+                    <Button
+                      className="w-full bg-fresherbot-blue hover:bg-fresherbot-lightBlue"
+                      asChild
+                    >
                       <Link to={option.link}>
                         Explore {option.title}
                         <ArrowRight className="ml-2 h-4 w-4" />

@@ -1,4 +1,3 @@
-// src/pages/Login.tsx
 import React from "react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -6,15 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 
-interface LoginProps {
-  theme: "light" | "dark";
-  setTheme: (theme: "light" | "dark") => void;
-}
-
-const Login: React.FC<LoginProps> = ({ theme, setTheme }) => {
+const Login: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-800 dark:bg-gray-900 dark:text-white font-sans transition-colors duration-300">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar />
       <main className="flex-grow pt-20 flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md p-10 bg-white dark:bg-gray-800 rounded-3xl shadow-lg border border-gray-300 dark:border-gray-700 transition-shadow duration-300 hover:shadow-xl">
           <div className="text-center mb-8">

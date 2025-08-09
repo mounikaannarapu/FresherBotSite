@@ -1,18 +1,9 @@
-// ✅ ThemeToggle.tsx
 import { Moon, Sun } from "lucide-react";
 import React from "react";
+import { useTheme } from "@/context/ThemeContext";
 
-interface ThemeToggleProps {
-  theme: "light" | "dark";
-  setTheme: (theme: "light" | "dark") => void;
-}
-
-const ThemeToggle: React.FC<ThemeToggleProps> = ({ theme, setTheme }) => {
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
+const ThemeToggle: React.FC = () => {
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <button
